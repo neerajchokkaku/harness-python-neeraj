@@ -1,18 +1,18 @@
-# Use Node.js LTS version
-FROM node:18
+# Use official Python base image
+FROM python:3.10-slim
 
 # Set working directory
 WORKDIR /app
 
-# Copy package.json and install dependencies
-COPY package*.json ./
-RUN npm install
+# Install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy all files
+# Copy application code
 COPY . .
 
-# Expose port
-EXPOSE 3000
+# Expose Flask port
+EXPOSE 5000
 
-# Start application
-CMD ["node", "server.js"]
+# Run the app
+CMD ["python", "app.py"]
